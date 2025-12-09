@@ -1,0 +1,65 @@
+<div class="voice-control-panel">
+    <div class="profile-selector">
+        <div class="selector-header">
+            <i class="fas fa-user-voice"></i>
+            <h3>Voice Personality</h3>
+            <button class="preview-btn" id="previewVoice">
+                <i class="fas fa-play"></i> Preview
+            </button>
+        </div>
+        
+        <div class="profile-options">
+            <select id="voiceProfile" class="modern-select">
+                <option value="default">Default Assistant</option>
+                <option value="warm">Friendly Companion</option>
+                <option value="professional">Business Professional</option>
+                <option value="custom">Custom Voice</option>
+            </select>
+            
+            <div class="custom-settings" id="customVoiceSettings">
+                <div class="control-group">
+                    <label for="voiceSpeedCustom">
+                        <i class="fas fa-tachometer-alt"></i> Speed
+                        <span class="value-display" id="speedValue">1.0x</span>
+                    </label>
+                    <input type="range" id="voiceSpeedCustom" min="0.7" max="1.5" step="0.05" value="1.0">
+                </div>
+                
+                <div class="control-group">
+                    <label for="voicePitch">
+                        <i class="fas fa-waveform"></i> Pitch
+                        <span class="value-display" id="pitchValue">Normal</span>
+                    </label>
+                    <input type="range" id="voicePitch" min="-5" max="5" step="1" value="0">
+                </div>
+                
+                <div class="control-group">
+                    <label for="voiceVolume">
+                        <i class="fas fa-volume-up"></i> Volume
+                        <span class="value-display" id="volumeValue">100%</span>
+                    </label>
+                    <input type="range" id="voiceVolume" min="50" max="150" step="5" value="100">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="quick-actions">
+        <button class="action-btn" id="readAloudBtn">
+            <i class="fas fa-volume-up"></i>
+            <span>Read Last</span>
+        </button>
+        <button class="action-btn" id="summarizeBtn">
+            <i class="fas fa-compress-alt"></i>
+            <span>Summarize</span>
+        </button>
+        <button class="action-btn" id="translateBtn">
+            <i class="fas fa-language"></i>
+            <span>Translate</span>
+        </button>
+        <button class="action-btn" id="savePresetBtn">
+            <i class="fas fa-save"></i>
+            <span>Save Preset</span>
+        </button>
+    </div>
+</div>

@@ -1,0 +1,30 @@
+services:
+  voice-backend:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+      - MAX_WORKERS=4
+      - VOICE_CACHE_SIZE=100MB
+    volumes:
+      - ./data:/app/data
+      - voice-cache:/app/cache
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          memory: 1G
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+volumes:
+  voice-cache:
+  redis-data:

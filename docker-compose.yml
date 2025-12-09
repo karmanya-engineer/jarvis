@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  voice-backend:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLASK_ENV=production
+    volumes:
+      - ./data:/app/data
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+  
+  voice-frontend:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./voice-ui:/usr/share/nginx/html
+    depends_on:
+      - voice-backend
